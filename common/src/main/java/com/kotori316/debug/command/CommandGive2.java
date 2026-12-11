@@ -6,6 +6,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.item.ItemArgument;
@@ -18,7 +19,7 @@ public class CommandGive2 {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
         var giveToPlayer =
             Commands.argument("targets", EntityArgument.players())
-                .then(Commands.argument("item", ItemArgument.item(context))
+                .then(Commands.argument("item", ItemArgument.item())
                     .then(Commands.argument("count", IntegerArgumentType.integer(1))
                         .executes(c -> {
                             var item = ItemArgument.getItem(c, "item");
@@ -29,7 +30,7 @@ public class CommandGive2 {
                         })));
         var command =
             Commands.literal("give2")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(giveToPlayer);
         dispatcher.register(command);
     }

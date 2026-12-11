@@ -5,17 +5,18 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
 public class CommandSetY {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         var command = Commands.literal("setY")
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.argument("y", IntegerArgumentType.integer())
                 .executes(s -> moveEntity(s.getSource(), IntegerArgumentType.getInteger(s, "y"))));
         var setY = dispatcher.register(command);
-        dispatcher.register(Commands.literal("y").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).redirect(setY));
+        dispatcher.register(Commands.literal("y").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)).redirect(setY));
     }
 
     private static int moveEntity(CommandSourceStack stack, int y) throws CommandSyntaxException {

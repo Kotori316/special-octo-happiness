@@ -6,7 +6,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.Bootstrap;
 import net.neoforged.neoforge.capabilities.CapabilityHooks;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.registries.GameData;
 import org.jline.terminal.Terminal;
 import org.jline.utils.InfoCmp;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
@@ -58,7 +57,7 @@ public final class MCTestInitializer implements BeforeAllCallback {
     }
 
     /**
-     * Copied from {@link GameData#unfreezeData()} to avoid caller check which is to be installed in {@link GameData} class.
+     * Copied from {@code GameData#unfreezeData()} (removed in NeoForge 26.4) to unfreeze all registries for tests.
      */
     @SuppressWarnings({"deprecation", "UnstableApiUsage"})
     private static void unfreezeGameData() {

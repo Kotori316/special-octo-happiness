@@ -5,6 +5,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
@@ -17,7 +18,7 @@ import java.util.Collection;
 public final class CommandTicket {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         var checkTicketCommand = Commands.literal("checkTicket")
-            .requires(Commands.hasPermission(Commands.LEVEL_MODERATORS))
+            .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_MODERATORS))
             .executes(c -> checkTicket(c, BlockPos.containing(c.getSource().getPosition())))
             .then(Commands.argument("pos", BlockPosArgument.blockPos())
                 .executes(c -> checkTicket(c, BlockPosArgument.getBlockPos(c, "pos")))
