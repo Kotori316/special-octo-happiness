@@ -16,6 +16,6 @@ mixins.config = "debug_utility.mixins.json"
 [[dependencies.debug_utils]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3, )"
+versionRange = "[26.4, )"
 ordering = "NONE"
 side = "BOTH"
