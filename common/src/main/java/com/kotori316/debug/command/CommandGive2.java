@@ -2,12 +2,12 @@ package com.kotori316.debug.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.commands.arguments.item.ItemInput;
@@ -20,10 +20,10 @@ public class CommandGive2 {
         var giveToPlayer =
             Commands.argument("targets", EntityArgument.players())
                 .then(Commands.argument("item", ItemArgument.item())
-                    .then(Commands.argument("count", IntegerArgumentType.integer(1))
+                    .then(Commands.argument("count", IntegerArgument.integer(1))
                         .executes(c -> {
                             var item = ItemArgument.getItem(c, "item");
-                            var count = IntegerArgumentType.getInteger(c, "count");
+                            var count = IntegerArgument.getInteger(c, "count");
                             var targets = EntityArgument.getPlayers(c, "targets");
                             give(targets, item, count);
                             return Command.SINGLE_SUCCESS;
