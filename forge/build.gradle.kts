@@ -36,7 +36,7 @@ minecraft {
 }
 
 repositories {
-    mavenCentral()
+    maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
     minecraft.mavenizer(this)
     maven(fg.forgeMaven)
     maven(fg.minecraftLibsMaven)
