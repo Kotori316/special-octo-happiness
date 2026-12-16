@@ -1,3 +1,5 @@
+import org.gradle.kotlin.dsl.maven
+
 pluginManagement {
     repositories {
         maven { url = uri("https://maven.fabricmc.net/") }
@@ -7,6 +9,7 @@ pluginManagement {
         maven { url = uri("https://maven.parchmentmc.org") }
         maven { url = uri("https://repo.spongepowered.org/repository/maven-public/") }
         maven { url = uri("https://maven.kotori316.com") }
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
         gradlePluginPortal()
     }
 }
