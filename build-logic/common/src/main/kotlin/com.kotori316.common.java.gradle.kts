@@ -43,7 +43,7 @@ repositories {
         }
     }
     maven { url = uri("https://maven.parchmentmc.org") }
-    mavenCentral()
+    maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") } // Central Mirror
 }
 
 dependencies {
