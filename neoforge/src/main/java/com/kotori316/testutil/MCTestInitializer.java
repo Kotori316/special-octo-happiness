@@ -59,9 +59,19 @@ public final class MCTestInitializer implements BeforeAllCallback {
     /**
      * Copied from {@code GameData#unfreezeData()} (removed in NeoForge 26.4) to unfreeze all registries for tests.
      */
-    @SuppressWarnings({"deprecation", "UnstableApiUsage"})
     private static void unfreezeGameData() {
-        BuiltInRegistries.REGISTRY.stream().filter(r -> r instanceof MappedRegistry).forEach(r -> ((MappedRegistry<?>) r).unfreeze(false));
+        // MappedRegistry#unfreeze(boolean) is protected in recent NeoForge versions, so call it via reflection.
+        try {
+            var unfreeze = MappedRegistry.class.getDeclaredMethod("unfreeze", boolean.class);
+            unfreeze.setAccessible(true);
+            for (var registry : BuiltInRegistries.REGISTRY) {
+                if (registry instanceof MappedRegistry<?>) {
+                    unfreeze.invoke(registry, false);
+                }
+            }
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(e);
+        }
     }
 
     @SuppressWarnings("UnstableApiUsage")
