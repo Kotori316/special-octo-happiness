@@ -84,7 +84,6 @@ public final class MCTestInitializer implements BeforeAllCallback {
             setHandler();
             Bootstrap.bootStrap();
             unfreezeGameData();
-            setActiveContainer(modId);
             mockCapability();
             mockRegistries();
             setFluidType();
@@ -140,18 +139,6 @@ public final class MCTestInitializer implements BeforeAllCallback {
     @SuppressWarnings({"deprecation", "UnstableApiUsage"})
     private static void unfreezeGameData() {
         BuiltInRegistries.REGISTRY.stream().filter(r -> r instanceof MappedRegistry).forEach(r -> ((MappedRegistry<?>) r).unfreeze());
-    }
-
-    @SuppressWarnings("removal") // Intended
-    private static void setActiveContainer(String modId) {
-        var context = ModLoadingContext.get();
-        try {
-            var field = ModLoadingContext.class.getDeclaredMethod("setActiveContainer", ModContainer.class);
-            field.setAccessible(true);
-            field.invoke(context, new DummyModContainer(modId));
-        } catch (ReflectiveOperationException e) {
-            throw new AssertionError(e);
-        }
     }
 
     @SuppressWarnings("unchecked")

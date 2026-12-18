@@ -22,7 +22,7 @@ runs {
         modSources.add(project.sourceSets["main"])
     }
     create("junit") {
-        unitTestSources.add("test", project.sourceSets["main"], project.sourceSets["test"])
+        unitTestSources.add(project.name, project.sourceSets["main"], project.sourceSets["test"])
     }
 }
 

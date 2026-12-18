@@ -18,7 +18,7 @@ import java.util.function.Consumer;
 
 public final class MCTestInitializer implements BeforeAllCallback {
     public static <T> Consumer<T> empty() {
-        return o -> {
+        return _ -> {
         };
     }
 
